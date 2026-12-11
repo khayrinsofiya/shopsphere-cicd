@@ -1,0 +1,54 @@
+name: ShopSphere CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # ---------- Continuous Integration ----------
+  build-and-test:
+    name: CI - Validate & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build / validate application
+        run: python scripts/validate.py
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+
+  # ---------- Continuous Delivery ----------
+  deliver:
+    name: CD - Package & Publish Artifact
+    needs: build-and-test          # runs ONLY if CI job succeeded
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Package release-ready application
+        run: |
+          mkdir -p dist
+          VERSION="1.0.${{ github.run_number }}"
+          echo "version=$VERSION" > app/VERSION
+          echo "commit=${{ github.sha }}" >> app/VERSION
+          zip -r "dist/shopsphere-catalogue-$VERSION.zip" app requirements.txt README.md -x "*__pycache__*"
+          ls -lh dist
+
+      - name: Publish downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopsphere-catalogue-1.0.${{ github.run_number }}
+          path: dist/*.zip
+          retention-days: 30
