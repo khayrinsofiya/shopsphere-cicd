@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSphere Product Catalogue</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1d2433}
+ header{background:#1d2433;color:#fff;padding:20px 32px}
+ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:32px}
+ .card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+ .price{font-weight:700;font-size:1.2rem}.out{color:#b42318}.in{color:#067647}
+</style>
+</head>
+<body>
+<header><h1>ShopSphere</h1><p>Product Catalogue</p></header>
+<main id="grid"></main>
+<script>
+fetch('/api/products').then(r => r.json()).then(d => {
+  document.getElementById('grid').innerHTML = d.products.map(p => `
+    <div class="card"><small>${p.category}</small><h3>${p.name}</h3>
+    <div class="price">RM ${p.price_rm.toFixed(2)}</div>
+    <div class="${p.stock > 0 ? 'in' : 'out'}">${p.stock > 0 ? 'In stock' : 'Out of stock'}</div></div>`).join('');
+});
+</script>
+</body>
+</html>
