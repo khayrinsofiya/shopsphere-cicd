@@ -1,6 +1,6 @@
 # ShopSphere Product Catalogue - CI/CD Pipeline (ITNB4634 CLOUD COMPUTING ARCHITECTURE)
 
-Simple product catalogue representing ShopSphere's e-commerce operations, used to demonstrate a GitHub Actions CI/CD pipeline. (NURKHAYRIN SOFIYA BVBINTI MOHD FADZHIL)
+Simple product catalogue representing ShopSphere's e-commerce operations, used to demonstrate a GitHub Actions CI/CD pipeline. (NURKHAYRIN SOFIYA BINTI MOHD FADZHIL)
 
 ## Run locally
 ```
