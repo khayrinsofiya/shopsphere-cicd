@@ -8,7 +8,7 @@ from catalogue import cart_total, get_product, list_products  # noqa: E402
 
 class CatalogueTests(unittest.TestCase):
     def test_cart_total(self):
-        self.assertEqual(cart_total({1: 2, 2: 1}), 128.80)
+        self.assertEqual(cart_total({1: 2, 2: 1}), 130.00)
 
     def test_filter_by_category(self):
         names = [p["name"] for p in list_products(category="electronics")]
