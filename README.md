@@ -1,10 +1,10 @@
-# ShopSphere Product Catalogue - CI/CD Pipeline
+# ShopSphere Product Catalogue - CI/CD Pipeline (ITNB4634 CLOUD COMPUTING ARCHITECTURE)
 
-Simple product catalogue representing ShopSphere's e-commerce operations, used to demonstrate a GitHub Actions CI/CD pipeline.
+Simple product catalogue representing ShopSphere's e-commerce operations, used to demonstrate a GitHub Actions CI/CD pipeline. (NURKHAYRIN SOFIYA BVBINTI MOHD FADZHIL)
 
 ## Run locally
 ```
-python app/server.py        # open http://127.0.0.1:8000
+python app/server.py        # open http://127.0.0.1:8001
 python scripts/validate.py  # build/validation stage
 python -m unittest discover -s tests -v
 ```
